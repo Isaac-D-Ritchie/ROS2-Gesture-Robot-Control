@@ -1,4 +1,3 @@
-from glob import glob
 from setuptools import find_packages, setup
 
 package_name = 'pirobot'
@@ -10,7 +9,6 @@ setup(
         ('share/ament_index/resource_index/packages',
             ['resource/' + package_name]),
         ('share/' + package_name, ['package.xml']),
-        ('share/' + package_name + '/launch', glob('launch/*.launch.py')),
     ],
     install_requires=['setuptools'],
     zip_safe=True,
@@ -25,8 +23,6 @@ setup(
 		'motionsub=pirobot.motion_subscriber:main',
 		'imagepub=pirobot.image_publisher:main',
 		'imagesub=pirobot.image_subscriber:main',
-		'aoservice=pirobot.avoid_obstacle_service:main',
-		'aoclient=pirobot.avoid_obstacle_client:main',
 		'handpub=pirobot.hand_recogn_publisher:main',
         ],
     },
