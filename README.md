@@ -1,5 +1,15 @@
 # ROS2-Gesture-Robot-Control
-This a repository contains a ROS2 package to control a raspberry pi controlled robot using gesture recognition oporated wirelessly from another raspberry pi 4 with a pi camera V2
+This a repository contains a ROS2 package to control a raspberry Pi controlled robot using gesture recognition
+
+The Pi Robot can be controlled using a separate  Pi with Pi camera given both systems have the ROS2 package build and are connected to the same network . 
+
+### The Pi robot will run:
+* Image publisher - To stream the robot camera data
+* motion subscriber - To control the robot with commands
+
+### The gesture recognition Pi will run:
+* Image subscriber - To display the robot camera data
+* gesture publisher - To send the robot gestures commands
 
 
 # Installing MediaPipe environment
@@ -34,5 +44,9 @@ print('MediaPipe:, mp.__version__); print('OpenCV:', cv2.__version__);
 print('Camera and libraries loaded')"
 ```
 
-## Test hand recognition
+# Test hand recognition script
+```bash
+cd ~/**repository path**
+source mp_env/bin/activate
 python hand_recognition_test.py
+```
