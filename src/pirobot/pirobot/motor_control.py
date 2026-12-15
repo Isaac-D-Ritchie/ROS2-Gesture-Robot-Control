@@ -10,8 +10,8 @@ from pirobot import key_press as kp
 
 
 # set variables for GPIO  Pins
-pinMotorAForward = 9
-pinMotorABackward = 10
+pinMotorAForward = 10
+pinMotorABackward = 9
 pinMotorBForward = 8
 pinMotorBBackward = 7
 
@@ -74,18 +74,18 @@ def backward():
 
 def turnleft():
     print('Turning Left')
-    pwmMotorAForward.ChangeDutyCycle(Stop)
-    pwmMotorABackward.ChangeDutyCycle(DutyCycleA)
-    pwmMotorBForward.ChangeDutyCycle(DutyCycleB)
-    pwmMotorBBackward.ChangeDutyCycle(Stop)
-
-
-def turnright():
-    print('Turning Right')
     pwmMotorAForward.ChangeDutyCycle(DutyCycleA)
     pwmMotorABackward.ChangeDutyCycle(Stop)
     pwmMotorBForward.ChangeDutyCycle(Stop)
     pwmMotorBBackward.ChangeDutyCycle(DutyCycleB)
+
+
+def turnright():
+    print('Turning Right')
+    pwmMotorAForward.ChangeDutyCycle(Stop)
+    pwmMotorABackward.ChangeDutyCycle(DutyCycleA)
+    pwmMotorBForward.ChangeDutyCycle(DutyCycleB)
+    pwmMotorBBackward.ChangeDutyCycle(Stop)
 
 
 def key_control():
