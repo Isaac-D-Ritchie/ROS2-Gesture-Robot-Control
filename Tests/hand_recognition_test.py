@@ -7,7 +7,7 @@ from libcamera import Transform # To control the pi camera
 from picamera2 import Picamera2
 
 # Identify mediapipe model and print error if missing
-model_path = Path(__file__).resolve().parent / "models" / "gesture_recognizer.task"
+model_path = Path(__file__).resolve().parent.parent / "models" / "gesture_recognizer.task"
 if not model_path.is_file():
     raise FileNotFoundError(f"Model not found: {model_path}")
 
