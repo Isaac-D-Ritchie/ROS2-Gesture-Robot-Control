@@ -118,7 +118,7 @@ class GestureRecognitionPublisher(Node):
 		
 		# Create ROS messege and only send command when gesture changes
 		if command != self.last_command:
-			message = String() # Create ROS string messege
+			message = String() # Create ROS string message
 			message.data = command
 			self.publisher_.publish(message) # Publish gesture command
 			self.get_logger().info(f"Publishing command: {command}")
@@ -149,7 +149,7 @@ class GestureRecognitionPublisher(Node):
 		stop_messege = String()
 		stop_messege.data = STOP
 		self.publisher_.publish(stop_messege)
-		time.sleep(0.05) # WAit a moment for messege to send
+		time.sleep(0.05) # WAit a moment for message to send
 		
 		# Close model and Pi camera
 		self.recognizer.close()
@@ -172,7 +172,7 @@ def main(args=None):
 		rclpy.spin(node)
 			
 	except (KeyboardInterrupt, SystemExit):
-		pass # Use keybaord interrupt to stop the node
+		pass # Use keyboard interrupt to stop the node
 			
 	finally:
 		if rclpy.ok():
