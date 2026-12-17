@@ -59,7 +59,16 @@ python hand_recognition_test.py
 
 # Building ROS2 system on each Pi
 
-## 1. Setup nodes on Pi robot
+## 1. Set both ROS systems to the same domain ID
+```bash
+# On both Pi's, run to open the ROS settings using:
+nano ~/.bashr
+
+# Scroll to the bottom and set ROS_DOMAIN_ID to the same number on both
+# Any number from 0 - 101
+```
+
+## 2. Setup nodes on Pi robot
 ```bash
 # Terminal 1 - Subscribe for motor commands
 cd ~/**repository path**
@@ -77,7 +86,7 @@ source install/setup.bash
 ros2 run pirobot imagepub
 ```
 
-## 2. Setup nodes on gesture recognition Pi
+## 3. Setup nodes on gesture recognition Pi
 ```bash
 # Terminal 1 - Publish gesture controls
 cd ~/**repository path**
